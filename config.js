@@ -1,8 +1,8 @@
 window.FB_CONFIG = {
-  apiKey: "AIzaSyDa_7RVw9vMb7nr3uZjWZL6NeHHGI2elFQ",
-  authDomain: "ghanam-d2f22.firebaseapp.com",
-  projectId: "ghanam-d2f22",
-  storageBucket: "ghanam-d2f22.firebasestorage.app",
-  messagingSenderId: "935012574302",
-  appId: "1:935012574302:web:462bc1c39ff6b1422300cf"
+  apiKey: "AIzaSyCLQ6jqfJ97EIXiqafFeGF-7iKB6no_1q4",
+  authDomain: "elevage-clients.firebaseapp.com",
+  projectId: "elevage-clients",
+  storageBucket: "elevage-clients.firebasestorage.app",
+  messagingSenderId: "736449747900",
+  appId: "1:736449747900:web:91e8cc070cddb9e3d5a9b9"
 };
