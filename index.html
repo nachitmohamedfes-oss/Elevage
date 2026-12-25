@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghanam</title>
+<title>Élevage</title>
 <meta name="theme-color" content="#1f4d36"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script src="config.js"></script>
 <script>
@@ -96,7 +96,7 @@ button.mod{background:#fff;color:var(--vert);border:1px solid var(--vert);box-sh
 </style>
 </head>
 <body>
-<header id="titre"><img id="t-logo" src="icon-192.png" alt=""><span id="t-nom">Ghanam</span><small id="t-ville"></small><span id="t-sync"></span><button id="t-reg" onclick="aller('reg',null)" aria-label="Réglages">⚙</button></header>
+<header id="titre"><img id="t-logo" src="icon-192.png" alt=""><span id="t-nom">Élevage</span><small id="t-ville"></small><span id="t-sync"></span><button id="t-reg" onclick="aller('reg',null)" aria-label="Réglages">⚙</button></header>
 
 <!-- PAGE TABLEAU DE BORD -->
 <section id="p-bord" class="page active">
@@ -356,9 +356,9 @@ function sauverFinances(){ localStorage.setItem(CLE5, JSON.stringify(finances));
 const B64_OVIN = "";
 let cfg = JSON.parse(localStorage.getItem("cfg") || "{}");
 function appliquerCfg(){
-  document.getElementById("t-nom").textContent = cfg.nom || "Ghanam";
+  document.getElementById("t-nom").textContent = cfg.nom || "Élevage";
   document.getElementById("t-ville").textContent = cfg.ville || "";
-  document.title = cfg.nom || "Ghanam";
+  document.title = cfg.nom || "Élevage";
 }
 function enregReglages(){
   cfg = { nom: document.getElementById("r-nom").value.trim(), ville: document.getElementById("r-ville").value.trim(), tel: document.getElementById("r-tel").value.replace(/[^0-9]/g,"") };
@@ -663,7 +663,7 @@ async function fbInit(){
   if(FS || !FB_CFG.apiKey) return FS;
   const B = "https://www.gstatic.com/firebasejs/10.12.2/";
   const [A, Au, Fi] = await Promise.all([import(B + "firebase-app.js"), import(B + "firebase-auth.js"), import(B + "firebase-firestore.js")]);
-  const app = A.initializeApp(FB_CFG), auth = Au.getAuth(app);
+  const app = A.initializeApp(FB_CFG, "elevage"), auth = Au.getAuth(app);
   FS = { Au: Au, Fi: Fi, auth: auth, db: Fi.getFirestore(app) };
   await new Promise(r => Au.onAuthStateChanged(auth, () => r()));
   return FS;
@@ -789,10 +789,10 @@ function syDot(){
 window.addEventListener("online", syDot); window.addEventListener("offline", syDot);
 function aboutAff(){
   const v = document.getElementById("ab-v"); if(!v) return;
-  v.textContent = "Ghanam " + APP_V + " · version de l'application. Indiquez-la à votre conseiller en cas de problème.";
+  v.textContent = "Élevage " + APP_V + " · version de l'application. Indiquez-la à votre conseiller en cas de problème.";
   document.getElementById("ab-wa").style.display = cfg.tel ? "block" : "none";
 }
-function ecrireConseiller(){ window.open("https://wa.me/" + cfg.tel + "?text=" + encodeURIComponent("Bonjour, je vous écris depuis l'application Ghanam" + (cfg.nom ? " (" + cfg.nom + ")" : "") + " (version " + APP_V + ")."), "_blank"); }
+function ecrireConseiller(){ window.open("https://wa.me/" + cfg.tel + "?text=" + encodeURIComponent("Bonjour, je vous écris depuis l'application Élevage" + (cfg.nom ? " (" + cfg.nom + ")" : "") + " (version " + APP_V + ")."), "_blank"); }
 function htmlPremiersPas(){
   if(RO || (cfg.nom && animaux.length > 0)) return "";
   const ok = x => x ? "✅" : "⬜", co = !!(FS && FS.auth && FS.auth.currentUser);
