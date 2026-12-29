@@ -1615,5 +1615,33 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifier()
 afficher_(); verifier();
 })();
 </script>
+<style>#rats button{width:auto;margin:4px 4px 0 0;padding:9px 12px;font-size:14px}#rats .neuf{background:#fdecc8;color:#000;border-radius:10px;padding:8px}</style>
+<script>
+(function(){
+const acc=document.getElementById("acc"); if(!acc) return;
+const box=document.createElement("div");box.className="carte";box.id="rats";box.style.display="none";acc.after(box);
+const fr=d=>String(d).split("-").reverse().join("/");
+const e=(t,x,p)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;p.appendChild(n);return n;};
+function fichier(r){const b=atob(r.pdf.split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new File([u],(r.nom||"ration.pdf"),{type:"application/pdf"});}
+async function charger(){
+ try{
+  if(!FS&&!FB_CFG.apiKey) return; if(!FS) await fbInit();
+  const u=FS.auth.currentUser; if(!u){box.style.display="none";return;}
+  const q=await FS.Fi.getDocs(FS.Fi.collection(FS.db,"rations",u.uid,"envois")),l=[];q.forEach(x=>l.push({id:x.id,...x.data()}));
+  l.sort((a,b)=>b.debut.localeCompare(a.debut));
+  box.textContent="";box.style.display=l.length?"":"none";e("b","🌾 Mes rations",box);
+  l.forEach(r=>{const c=e("div",null,box);c.style.marginTop="8px";if(!r.vu)c.className="neuf";
+   e("div",(r.vu?"":"Nouvelle ration · ")+"à partir du "+fr(r.debut),c);e("div",r.etape,c).style.fontWeight="700";
+   const vu=()=>{if(r.vu)return;r.vu=Date.now();c.className="";FS.Fi.updateDoc(FS.Fi.doc(FS.db,"rations",u.uid,"envois",r.id),{vu:r.vu}).catch(()=>{});};
+   const b=e("button","📄 Ouvrir",c);b.type="button";b.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(fichier(r));a.download=r.nom||"ration.pdf";a.click();vu();};
+   const f=fichier(r);if(navigator.canShare&&navigator.canShare({files:[f]})){const s=e("button","📤 Partager",c);s.type="button";s.onclick=()=>navigator.share({files:[f]}).then(vu).catch(()=>{});}
+  });
+ }catch(x){}
+}
+const co=syConnexion; syConnexion=async function(){const r=await co.apply(this,arguments);charger();return r;};
+window.addEventListener("online",charger);document.addEventListener("visibilitychange",()=>{if(!document.hidden)charger();});
+window.chargerRations=charger;charger();
+})();
+</script>
 </body>
 </html>
