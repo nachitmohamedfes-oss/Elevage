@@ -96,6 +96,40 @@ button.mod{background:#fff;color:var(--vert);border:1px solid var(--vert);box-sh
 </style>
 </head>
 <body>
+  <script>
+(function(){
+const img=document.querySelector("#acc img.ban"); if(!img) return;
+const $=id=>document.getElementById(id);
+const d=document.createElement("div");
+d.style.margin="10px 0";
+d.innerHTML='<div id="cpt-f"><b>Mon compte</b>'
+ +'<input id="cpt-m" type="email" placeholder="E-mail" autocomplete="username" style="margin-top:6px">'
+ +'<input id="cpt-p" type="password" placeholder="Mot de passe (6 caractères minimum)" autocomplete="current-password" style="margin-top:6px">'
+ +'<button type="button" id="cpt-c">Créer un compte</button>'
+ +'<button type="button" id="cpt-s" class="mod" style="width:100%;margin-top:8px;padding:12px">Se connecter</button>'
+ +'<button type="button" id="cpt-o" class="mod" style="width:100%;margin-top:8px">Mot de passe oublié ?</button>'
+ +'</div><div id="cpt-ok" class="petit"></div>';
+img.after(d);
+function maj(u){
+ $("cpt-f").style.display=u?"none":"";
+ $("cpt-ok").textContent=u?"✅ Connecté : "+u.email:"";
+}
+function valider(creer){
+ $("sy-mail").value=$("cpt-m").value;
+ $("sy-mdp").value=$("cpt-p").value;
+ syConnexion(creer);
+}
+$("cpt-c").onclick=()=>valider(true);
+$("cpt-s").onclick=()=>valider(false);
+$("cpt-o").onclick=async()=>{
+ const m=$("cpt-m").value.trim();
+ if(!m) return alert("Écrivez d'abord votre e-mail");
+ try{ await fbInit(); await FS.Au.sendPasswordResetEmail(FS.auth,m); alert("E-mail envoyé (vérifiez les indésirables)."); }
+ catch(e){ alert(syErr(e)); }
+};
+if(FB_CFG.apiKey) fbInit().then(f=>f.Au.onAuthStateChanged(f.auth,maj)).catch(()=>{});
+})();
+</script>
   <div id="splash">
   <img src="icon-192.png" alt="" onerror="this.remove()">
   <h1>Coopérative Africaine<br>de Service Agricole</h1>
